@@ -1,0 +1,15 @@
+# Grant the active local user direct access to a CY-1121-style "Twin USB
+# Gamepad" arcade encoder, and disable USB autosuspend for it so it can't
+# intermittently stop reporting input under Linux's default power management.
+#
+# Install:
+#   sudo cp udev/99-cy1121-arcade.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+#   (then unplug and replug the encoder)
+#
+# idVendor/idProduct below match the sample documented in CONTROLS.md.
+# Confirm yours with `lsusb` and adjust if different.
+
+SUBSYSTEM=="usb", ATTR{idVendor}=="0810", ATTR{idProduct}=="e001", TEST=="power/control", ATTR{power/control}="on"
+KERNEL=="event*", ATTRS{idVendor}=="0810", ATTRS{idProduct}=="e001", TAG+="uaccess", GROUP="input", MODE="0664"
+KERNEL=="js*", ATTRS{idVendor}=="0810", ATTRS{idProduct}=="e001", TAG+="uaccess", GROUP="input", MODE="0664"

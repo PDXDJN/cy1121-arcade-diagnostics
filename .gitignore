@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+sample-reports/*.json
+sample-reports/*.txt

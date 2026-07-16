@@ -1,0 +1,6 @@
+[project]
+name = "arcadebuttontester"
+version = "0.1.0"
+description = "Read-only raw Linux input diagnostic for arcade USB encoders"
+requires-python = ">=3.9"
+dependencies = ["evdev>=1.7"]
